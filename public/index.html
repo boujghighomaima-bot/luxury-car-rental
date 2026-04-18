@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luxury Car Rentals</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+   body {background: #f9fafb;color: #111;font-family: 'Inter', 'Poppins', sans-serif;}
+  .hero {height: 85vh;background:linear-gradient( rgba(255, 255, 255, 0.174), rgba(200, 200, 200, 0.041)),url("https://lesecoauto.ma/wp-content/uploads/2023/12/Porsche-Panamera-3.jpg")center/cover no-repeat;display: flex;align-items: center;justify-content: center;text-align: center;}
+
+.hero h1 {
+  font-size: 4rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #f7f2f2;
+}
+
+.hero p {
+  font-size: 1.3rem;
+  color: #ffffff;
+  margin-top: 15px;
+}
+.btn-luxury { background: gold; color: black; border: none; }
+
+.lux {
+  color: gold;
+}
+
+
+.card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: rgba(255,255,255,0.1); border: none; backdrop-filter: blur(10px);
+}
+
+.card-img-top {
+  height: 220px;  
+  object-fit: cover;  
+}
+
+.card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 2.8rem;
+  margin-bottom: 50px;
+  position: relative;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.section-title::after {
+  content: "";
+  width: 80px;
+  height: 3px;
+  background: gold;
+  display: block;
+  margin: 15px auto 0;
+  border-radius: 2px;
+}
+.hero-title {
+  font-size: 3.2rem;
+  font-weight: 600;
+  letter-spacing: -1px;
+}
+
+.hero-subtitle {
+  margin-top: 15px;
+  font-size: 1.2rem;
+  color: #555;
+}
+
+
+.hero-3d {
+  transform: perspective(1000px) translateZ(20px);
+  text-shadow: 0 8px 15px rgba(0,0,0,0.4);
+}
+
+.section-3d {
+  transform: perspective(800px) rotateX(8deg);
+  text-shadow:
+    0 8px 15px rgba(0,0,0,0.4),
+    0 2px 4px rgba(0,0,0,0.2);
+}
+.hero-content {
+  padding: 60px;
+  border-radius: 20px;
+  box-shadow:
+    0 30px 60px rgba(0,0,0,0.05),
+    0 0 80px rgba(0, 200, 255, 0.15);
+}
+
+
+.contact-container {
+  display: flex;
+  justify-content: space-between;
+  gap: 60px;
+  flex-wrap: wrap;
+}
+
+.contact-text h2 {
+  font-size: 48px;
+  margin-bottom: 20px;
+}
+
+.contact-text p {
+  font-size: 18px;
+  opacity: 0.8;
+}
+
+.contact-info {
+  margin-top: 30px;
+}
+
+.contact-info a {
+  display: inline-block;
+  margin-right: 15px;
+  padding: 12px 25px;
+  border: 1px solid #fff;
+  text-decoration: none;
+  color: white;
+  transition: 0.3s;
+}
+
+.contact-info a:hover {
+  background: white;
+  color: black;
+}
+
+.contact-form {
+  max-width: 400px;
+  width: 100%;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  margin-bottom: 15px;
+  padding: 15px;
+  background: #111;border: 1px solid #333;color: white;}
+
+.contact-form button {width: 100%;padding: 15px;background: white;color: black;font-weight: bold;cursor: pointer;transition: 0.3s;}
+
+.contact-form button:hover {background: #ccc;}
+.contact-section {opacity: 0;transform: translateY(50px);transition: 1s ease;  background: linear-gradient(135deg, #000, #111);
+  padding: 100px 10%;
+  color: white;
+  font-family: 'Poppins', sans-serif;}
+
+/* Modifier hna l-panier style */
+.cart {position: fixed;right: -350px;top: 0;width: 300px;height: 100%;background: #fff; border-left: 2px solid gold; padding: 20px;transition: 0.4s;z-index: 2000;box-shadow: -5px 0 20px rgba(0,0,0,0.2); overflow-y: auto;}
+.cart.open {right: 0;}
+#cartItems li {margin-bottom: 15px; list-style: none; border-bottom: 1px solid #eee; padding-bottom: 10px; display: flex; flex-direction: column;}
+.btn-delete { background: #ff4444; color: white; border: none; padding: 2px 8px; border-radius: 4px; font-size: 12px; margin-top: 5px; cursor: pointer;}
+.qty-input { width: 50px; margin-left: 10px; }
+
+  </style>
+</head>
+
+<body>
+<div class="hero">
+  <div class="hero-content">
+    <h1 class="display-4 hero-title">Drive <span class="lux">Luxury</span></h1>
+    <p class="hero-subtitle hero-3d">Rent the finest cars for your journey.</p>
+  </div>
+</div>
+
+
+  <div class="container mt-5">
+    <h2 class="section-title section-3d">Available Cars</h2>
+    <input type="text"id="searchInput"class="form-control mb-4"placeholder="Search cars (name, model, year...)"/>
+    <div id="cars-list" class="row"></div>
+  </div>
+
+<button id="cartBtn" class="btn btn-dark position-fixed top-0 end-0 m-4" style="z-index: 2001;">
+  🛒 Cart (<span id="cartCount">0</span>)
+</button>
+
+<div id="cart" class="cart">
+  <h4>Your Cart</h4>
+  <ul id="cartItems" class="p-0"></ul>
+  <div class="mt-3">
+    <strong>Total: <span id="cartTotal">0</span> $</strong>
+  </div>
+  <button class="btn btn-danger w-100 mt-3" onclick="closeCart()">Close</button>
+</div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    let allCars = [];
+    // 1. Logic dyal LocalStorage bach maymchich dakchi m3a l-refresh
+    let cart = JSON.parse(localStorage.getItem('panier_voitures')) || [];
+
+    async function loadCars() {
+      // Pour le test, on utilise un try/catch au cas où le serveur n'est pas lancé
+      try {
+        const response = await fetch('http://localhost:3000/cars');
+        allCars = await response.json();
+      } catch (e) {
+        console.log("Database not connected, using sample data");
+      }
+      displayCars(allCars);
+      updateCart(); // N'affichiw l-panier li f storage f lawel
+    }
+
+    function displayCars(cars) {
+      const list = document.getElementById('cars-list');
+      list.innerHTML = "";
+      cars.forEach(car => {
+        list.innerHTML += `
+          <div class="col-md-4 mb-4">
+            <div class="card shadow-sm">
+              <img src="${car.imageUrl}" class="card-img-top" alt="${car.name}">
+              <div class="card-body">
+                <h5 class="card-title">${car.name} ${car.model} (${car.year})</h5>
+                <p class="card-text">$${car.pricePerDay}/day</p>
+                <button class="btn btn-luxury" onclick="addToCart('${car._id}', '${car.name}', ${car.pricePerDay})">Rent Now</button>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    // 2. Logic dyal add to cart (modified)
+    function addToCart(id, name, price) {
+      const existingProduct = cart.find(item => item.id === id);
+      if (existingProduct) {
+        existingProduct.quantite += 1;
+      } else {
+        cart.push({ id, name, price, quantite: 1 });
+      }
+      updateCart();
+      document.getElementById("cart").classList.add("open"); // T7ell panier fach n-ajoutiw
+    }
+
+    // 3. Logic dyal update cart
+    function updateCart() {
+      localStorage.setItem('panier_voitures', JSON.stringify(cart));
+      const cartItems = document.getElementById("cartItems");
+      const cartCount = document.getElementById("cartCount");
+      const cartTotal = document.getElementById("cartTotal");
+
+      cartItems.innerHTML = "";
+      let total = 0;
+      let count = 0;
+
+      cart.forEach((item, index) => {
+        const subTotal = item.price * item.quantite;
+        total += subTotal;
+        count += item.quantite;
+
+        cartItems.innerHTML += `
+          <li>
+            <span><strong>${item.name}</strong></span>
+            <span>$${item.price} x <input type="number" class="qty-input" value="${item.quantite}" min="1" onchange="changeQty(${index}, this.value)"></span>
+            <span>Subtotal: $${subTotal}</span>
+            <button class="btn-delete" onclick="removeItem(${index})">Remove</button>
+          </li>
+        `;
+      });
+
+      cartCount.innerText = count;
+      cartTotal.innerText = total;
+    }
+
+    function removeItem(index) {
+      cart.splice(index, 1);
+      updateCart();
+    }
+
+    function changeQty(index, val) {
+      cart[index].quantite = parseInt(val);
+      updateCart();
+    }
+
+    document.getElementById("cartBtn").onclick = () => {
+      document.getElementById("cart").classList.toggle("open");
+    };
+
+    function closeCart() {
+      document.getElementById("cart").classList.remove("open");
+    }
+
+    // Search logic (makhlehach tghleb 3lina)
+    document.getElementById("searchInput").addEventListener("input", e => {
+      const value = e.target.value.toLowerCase();
+      const filtered = allCars.filter(car =>
+        `${car.name} ${car.model} ${car.year}`.toLowerCase().includes(value)
+      );
+      displayCars(filtered);
+    });
+
+    loadCars();
+  </script>
+
+  <section class="contact-section">
+  <div class="contact-container text-center w-100 d-block">
+      <h2>Need a Luxury Car?</h2>
+      <p>Rent premium cars in minutes.<br>Fast. Reliable. Exclusive.</p>
+      <div class="contact-info mt-4">
+        <a href="https://wa.me/212640762110" target="_blank">WhatsApp</a>
+        <a href="mailto:contact@luxurycarrental.com">Email</a>
+        <a href="tel:+212640762110">Call Us</a>
+      </div>
+  </div>
+</section>
+
+<script>
+  const section = document.querySelector('.contact-section');
+  window.addEventListener('scroll', () => {
+    const pos = section.getBoundingClientRect().top;
+    if (pos < window.innerHeight - 100) {
+      section.style.opacity = 1;
+      section.style.transform = 'translateY(0)';
+    }
+  });
+</script>
+
+</body>
+</html>
